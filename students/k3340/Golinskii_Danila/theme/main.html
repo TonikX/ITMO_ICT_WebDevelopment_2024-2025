@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ page.title }} — {{ config.site_name }}</title>
+<style>body{max-width:54rem;margin:2rem auto;padding:0 1rem;font:17px/1.6 system-ui;color:#162739}pre,td,th{padding:.5rem;background:#f1f5f8}table{border-collapse:collapse}th,td{border:1px solid #ccd5dc}pre{overflow:auto}nav a{margin-right:1rem}</style></head>
+<body><nav>{% for item in nav %}<a href="{{ item.url|url }}">{{ item.title }}</a>{% endfor %}</nav><main>{{ page.content }}</main></body></html>
