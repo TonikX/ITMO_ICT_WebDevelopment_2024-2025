@@ -17,7 +17,11 @@ python3 task_1/server.py
 # В другом терминале:
 python3 task_1/client.py
 ```
+<img width="391" height="61" alt="image" src="https://github.com/user-attachments/assets/998521ea-b823-498e-99f4-65a6a6b344b1" />
 
+<img width="767" height="78" alt="image" src="https://github.com/user-attachments/assets/f68edf8d-33b1-43d4-9fa5-ee69084a3242" />
+
+*Рисунок 1-2 — Обмен сообщениями между UDP-клиентом и сервером.*
 
 ## 2. Вычисления через TCP
 
@@ -33,6 +37,12 @@ python3 task_2/client.py
 
 Для катетов 3 и 4 сервер возвращает `Гипотенуза: 5`.
 
+<img width="761" height="96" alt="image" src="https://github.com/user-attachments/assets/e45c4946-c0c9-4306-992b-24b536357d12" />
+
+<img width="795" height="228" alt="image" src="https://github.com/user-attachments/assets/266a9c62-2375-4759-9e30-8950990be3df" />
+
+*Рисунок 3-4 — Вычисление гипотенузы по двум катетам.*
+
 ## 3. HTML-страница по HTTP
 
 **Задание:** сервер считывает `index.html` и возвращает его браузеру в HTTP-ответе.
@@ -45,6 +55,11 @@ python3 task_3/server.py
 curl -i http://127.0.0.1:9003/
 ```
 
+<img width="739" height="58" alt="image" src="https://github.com/user-attachments/assets/4f5cf60c-738d-40b6-aaba-ceb5361541f6" />
+
+<img width="423" height="155" alt="image" src="https://github.com/user-attachments/assets/27a192c7-6162-4ae4-a7fd-3879ce8daf41" />
+
+*Рисунок 4-5 — HTML-страница, полученная от HTTP-сервера.*
 
 ## 4. Многопользовательский чат
 
@@ -57,7 +72,11 @@ python3 task_4/server.py
 # В двух или более других терминалах:
 python3 task_4/client.py
 ```
+<img width="775" height="172" alt="image" src="https://github.com/user-attachments/assets/28081f55-1e61-442d-aa35-9c8959169991" />
 
+<img width="770" height="151" alt="image" src="https://github.com/user-attachments/assets/e3f570c1-9bc3-4192-9d29-e2d2bbb64211" />
+
+*Рисунок 6-7 — Обмен сообщениями между участниками чата.*
 
 ## 5. Журнал оценок по HTTP
 
@@ -73,6 +92,11 @@ curl -d 'subject=Math&grade=5' http://127.0.0.1:9005/
 curl http://127.0.0.1:9005/
 ```
 
+<img width="860" height="79" alt="image" src="https://github.com/user-attachments/assets/b86e5a66-e738-4ea8-9241-99700ac7e2b4" />
+
+<img width="546" height="277" alt="image" src="https://github.com/user-attachments/assets/88406bfb-e2ab-4cda-a736-af33128e58d2" />
+
+*Рисунок 8-9 — Журнал с оценками, сгруппированными по предметам.*
 
 ## Результаты и вывод
 
