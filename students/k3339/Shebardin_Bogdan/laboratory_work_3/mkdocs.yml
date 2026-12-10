@@ -1,0 +1,9 @@
+site_name: Лабораторная работа 3 — Аэропорт
+site_description: Django REST Framework, вариант «Аэропорт»
+nav:
+  - Обзор: index.md
+  - API: api.md
+  - Схема БД: schema-for-approval.md
+theme:
+  name: material
+  language: ru
