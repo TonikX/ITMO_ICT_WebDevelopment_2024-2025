@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1900" viewBox="0 0 1900 1900">
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+ <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity=".10"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="#f3f6fb"/>
+<path d="M 430 170 H 520 V 765 H 650" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 255 260 V 780" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 830 250 V 330" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 840 560 V 650" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 1030 440 H 1220" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 1450 280 V 390" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 1640 190 H 1780 V 825 H 1660" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 1050 765 H 1260" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 1460 940 V 1050" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 1260 840 H 1110 V 1125 H 1070" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 470 930 H 560 V 1125 H 650" fill="none" stroke="#718096" stroke-width="3" marker-end="url(#arrow)"/>
+<g filter="url(#shadow)"><rect x="80" y="90" width="350" height="170" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M96 90 h318 a16 16 0 0 1 16 16 v42 h-350 v-42 a16 16 0 0 1 16-16" fill="#e8efff"/><text x="98" y="118" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3155a6">ORGANIZATION</text><text x="98" y="141" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152238">Организация</text>
+<text x="100" y="168" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK id</text>
+<text x="100" y="196" font-family="Arial,sans-serif" font-size="15" fill="#435166">name</text>
+<text x="100" y="224" font-family="Arial,sans-serif" font-size="15" fill="#435166">organization_type</text>
+</g>
+<g filter="url(#shadow)"><rect x="80" y="780" width="390" height="300" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M96 780 h358 a16 16 0 0 1 16 16 v42 h-390 v-42 a16 16 0 0 1 16-16" fill="#e8efff"/><text x="98" y="808" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3155a6">EMPLOYEE</text><text x="98" y="831" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152238">Работник</text>
+<text x="100" y="858" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK id</text>
+<text x="100" y="886" font-family="Arial,sans-serif" font-size="15" fill="#435166">FK organization_id</text>
+<text x="100" y="914" font-family="Arial,sans-serif" font-size="15" fill="#435166">full_name, age</text>
+<text x="100" y="942" font-family="Arial,sans-serif" font-size="15" fill="#435166">education, experience_years</text>
+<text x="100" y="970" font-family="Arial,sans-serif" font-size="15" fill="#435166">passport_number</text>
+<text x="100" y="998" font-family="Arial,sans-serif" font-size="15" fill="#435166">hired_at, fired_at</text>
+</g>
+<g filter="url(#shadow)"><rect x="650" y="80" width="360" height="170" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M666 80 h328 a16 16 0 0 1 16 16 v42 h-360 v-42 a16 16 0 0 1 16-16" fill="#e8efff"/><text x="668" y="108" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3155a6">AIRCRAFT_BRAND</text><text x="668" y="131" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152238">Марка самолёта</text>
+<text x="670" y="158" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK id</text>
+<text x="670" y="186" font-family="Arial,sans-serif" font-size="15" fill="#435166">name</text>
+<text x="670" y="214" font-family="Arial,sans-serif" font-size="15" fill="#435166">characteristics</text>
+</g>
+<g filter="url(#shadow)"><rect x="650" y="330" width="380" height="230" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M666 330 h348 a16 16 0 0 1 16 16 v42 h-380 v-42 a16 16 0 0 1 16-16" fill="#e8efff"/><text x="668" y="358" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3155a6">AIRCRAFT_TYPE</text><text x="668" y="381" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152238">Тип / модель</text>
+<text x="670" y="408" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK id</text>
+<text x="670" y="436" font-family="Arial,sans-serif" font-size="15" fill="#435166">FK brand_id</text>
+<text x="670" y="464" font-family="Arial,sans-serif" font-size="15" fill="#435166">model_name</text>
+<text x="670" y="492" font-family="Arial,sans-serif" font-size="15" fill="#435166">seat_count, speed_kmh</text>
+<text x="670" y="520" font-family="Arial,sans-serif" font-size="15" fill="#435166">range_km</text>
+</g>
+<g filter="url(#shadow)"><rect x="650" y="650" width="400" height="230" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M666 650 h368 a16 16 0 0 1 16 16 v42 h-400 v-42 a16 16 0 0 1 16-16" fill="#e8efff"/><text x="668" y="678" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3155a6">AIRCRAFT</text><text x="668" y="701" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152238">Борт</text>
+<text x="670" y="728" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK id</text>
+<text x="670" y="756" font-family="Arial,sans-serif" font-size="15" fill="#435166">tail_number (unique)</text>
+<text x="670" y="784" font-family="Arial,sans-serif" font-size="15" fill="#435166">FK aircraft_type_id</text>
+<text x="670" y="812" font-family="Arial,sans-serif" font-size="15" fill="#435166">FK carrier_id</text>
+<text x="670" y="840" font-family="Arial,sans-serif" font-size="15" fill="#435166">status</text>
+</g>
+<g filter="url(#shadow)"><rect x="650" y="1010" width="420" height="230" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M666 1010 h388 a16 16 0 0 1 16 16 v42 h-420 v-42 a16 16 0 0 1 16-16" fill="#e8efff"/><text x="668" y="1038" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3155a6">FLIGHT_CREW_ASSIGNMENT</text><text x="668" y="1061" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152238">Назначение экипажа</text>
+<text x="670" y="1088" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK, FK flight_id</text>
+<text x="670" y="1116" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK, FK employee_id</text>
+<text x="670" y="1144" font-family="Arial,sans-serif" font-size="15" fill="#435166">role</text>
+<text x="670" y="1172" font-family="Arial,sans-serif" font-size="15" fill="#435166">is_cleared</text>
+<text x="670" y="1200" font-family="Arial,sans-serif" font-size="15" fill="#435166">clearance_note</text>
+</g>
+<g filter="url(#shadow)"><rect x="1260" y="90" width="380" height="190" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M1276 90 h348 a16 16 0 0 1 16 16 v42 h-380 v-42 a16 16 0 0 1 16-16" fill="#e8efff"/><text x="1278" y="118" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3155a6">ROUTE</text><text x="1278" y="141" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152238">Маршрут</text>
+<text x="1280" y="168" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK id</text>
+<text x="1280" y="196" font-family="Arial,sans-serif" font-size="15" fill="#435166">origin, destination</text>
+<text x="1280" y="224" font-family="Arial,sans-serif" font-size="15" fill="#435166">distance_km</text>
+</g>
+<g filter="url(#shadow)"><rect x="1220" y="390" width="450" height="210" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M1236 390 h418 a16 16 0 0 1 16 16 v42 h-450 v-42 a16 16 0 0 1 16-16" fill="#e8efff"/><text x="1238" y="418" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3155a6">ROUTE_AIRCRAFT_TYPE</text><text x="1238" y="441" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152238">Тип самолёта на маршруте</text>
+<text x="1240" y="468" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK, FK route_id</text>
+<text x="1240" y="496" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK, FK aircraft_type_id</text>
+<text x="1240" y="524" font-family="Arial,sans-serif" font-size="15" fill="#435166">is_active</text>
+<text x="1240" y="552" font-family="Arial,sans-serif" font-size="15" fill="#435166">note</text>
+</g>
+<g filter="url(#shadow)"><rect x="1260" y="710" width="400" height="230" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M1276 710 h368 a16 16 0 0 1 16 16 v42 h-400 v-42 a16 16 0 0 1 16-16" fill="#e8efff"/><text x="1278" y="738" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3155a6">FLIGHT</text><text x="1278" y="761" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152238">Рейс</text>
+<text x="1280" y="788" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK id</text>
+<text x="1280" y="816" font-family="Arial,sans-serif" font-size="15" fill="#435166">flight_number</text>
+<text x="1280" y="844" font-family="Arial,sans-serif" font-size="15" fill="#435166">FK route_id, aircraft_id</text>
+<text x="1280" y="872" font-family="Arial,sans-serif" font-size="15" fill="#435166">departure_at, arrival_at</text>
+<text x="1280" y="900" font-family="Arial,sans-serif" font-size="15" fill="#435166">sold_tickets</text>
+</g>
+<g filter="url(#shadow)"><rect x="1260" y="1050" width="400" height="210" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M1276 1050 h368 a16 16 0 0 1 16 16 v42 h-400 v-42 a16 16 0 0 1 16-16" fill="#e8efff"/><text x="1278" y="1078" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#3155a6">FLIGHT_STOP</text><text x="1278" y="1101" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152238">Транзитная посадка</text>
+<text x="1280" y="1128" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK, FK flight_id</text>
+<text x="1280" y="1156" font-family="Arial,sans-serif" font-size="15" fill="#435166">PK sequence_no</text>
+<text x="1280" y="1184" font-family="Arial,sans-serif" font-size="15" fill="#435166">airport</text>
+<text x="1280" y="1212" font-family="Arial,sans-serif" font-size="15" fill="#435166">arrival_at, departure_at</text>
+</g>
+</svg>
