@@ -1,0 +1,8 @@
+site_name: Работа с сокетами
+site_author: Голинский Данила Владимирович
+theme:
+  name: mkdocs
+  locale: ru
+use_directory_urls: false
+nav:
+  - Отчёт: index.md
