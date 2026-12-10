@@ -1,0 +1,6 @@
+site_name: Веб-программирование — Уланова Елизавета, K3341
+theme:
+  name: material
+  language: ru
+nav:
+  - ЛР1. Работа с сокетами: index.md
