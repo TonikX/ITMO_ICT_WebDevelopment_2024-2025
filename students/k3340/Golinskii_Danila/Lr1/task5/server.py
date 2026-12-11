@@ -133,7 +133,9 @@ def handle(client):
             if method == b"GET":
                 send_response(client, 200, render_page())
             elif method == b"POST":
-                save_grade(*read_grade(stream, headers))
+                subject, grade = read_grade(stream, headers)
+                save_grade(subject, grade)
+                print(f"Оценка сохранена: {subject} — {grade}", flush=True)
                 send_response(client, 303, "", "Location: /\r\n")
             else:
                 raise RequestError(405, "Журнал поддерживает методы GET и POST.")
