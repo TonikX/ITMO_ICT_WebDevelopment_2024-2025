@@ -1,4 +1,4 @@
-# API аэропорта
+# API
 
 Для защищённых endpoints передавайте токен в заголовке `Authorization: Token <key>`. Получить токен можно через Djoser: `POST /auth/token/login/` с `username` и `password`. Базовая страница API аэропорта: `/api/airport/`.
 
@@ -60,3 +60,27 @@
 | GET | `/api/me/` | Краткий профиль текущего пользователя |
 | GET | `/api/users/` | Список пользователей; доступен администратору |
 
+## Практика 3.2 — воины
+
+| Метод | URL | Действие |
+|---|---|---|
+| GET, POST | `/api/warriors/` | Список с вложенной профессией и навыками; создание |
+| GET, PUT, PATCH, DELETE | `/api/warriors/{id}/` | Просмотр, изменение, удаление |
+| GET, POST | `/api/skills/` | Список навыков и создание через APIView |
+| GET | `/api/skills/{id}/` | Просмотр навыка |
+
+Для создания и редактирования воина передавайте `profession_id` и список `skill_ids`; в GET-ответах профессия и навыки возвращаются вложенными объектами.
+
+Демо-данные (профессии, навыки, 5 воинов и их уровни владения навыками) загружаются командой `python manage.py seed_warriors_demo`.
+
+## Практика 3.1 — Django ORM
+
+| Метод | URL | Действие |
+|---|---|---|
+| GET, POST | `/api/garage/drivers/` | Список/создание водителей |
+| GET, PUT, PATCH, DELETE | `/api/garage/drivers/{id}/` | Nested GET и CRUD водителя |
+| GET, POST | `/api/garage/cars/` | Список/создание автомобилей |
+| GET, PUT, PATCH, DELETE | `/api/garage/cars/{id}/` | Nested GET и CRUD автомобиля |
+| GET | `/api/garage/practice-queries/` | Учебные ORM-запросы |
+
+Последний endpoint возвращает результаты всех заданий практики: фильтры по марке/имени/цвету/году, удостоверение выбранного примера водителя, агрегаты, группировку и сортировку с `distinct()`.
