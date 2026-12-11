@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Журнал оценок</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #aaa; padding: 5px 10px; text-align: left; }
+    .error { color: #a00; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Журнал оценок</h1>
+    $notice
+    <form method="post" action="/">
+      <p><label>Дисциплина <input name="subject" maxlength="100" required></label></p>
+      <p><label>Оценка
+        <select name="grade" required>
+          <option value="">Выберите</option>
+          <option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+      </label></p>
+      <button type="submit">Добавить оценку</button>
+    </form>
+    <h2>Оценки по дисциплинам</h2>
+    $journal
+  </main>
+</body>
+</html>

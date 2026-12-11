@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ЛР 1. Работа с сокетами — Лабораторные работы по веб-программированию</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172c39;font:17px/1.6 system-ui,sans-serif}header{background:#183b49;color:white;padding:1rem max(5vw,1rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header small{color:#d1e6e8}.layout{max-width:83rem;margin:auto;display:grid;grid-template-columns:16rem minmax(0,1fr);gap:3rem;padding:2rem}aside{align-self:start;position:sticky;top:1rem;max-height:92vh;overflow:auto}aside nav{display:grid;gap:.45rem;margin-top:.7rem}a{color:#14616d}aside a{text-decoration:none}aside a:hover{text-decoration:underline}main{min-width:0}img{max-width:100%;height:auto;border-radius:6px}pre{overflow:auto;padding:1rem;background:#edf3f4}table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #cad7db;padding:.5rem}h1,h2{line-height:1.25}h2{margin-top:2.5rem}@media(max-width:850px){.layout{display:block;padding:1rem}aside{position:static;max-height:none;border-bottom:1px solid #cad7db;padding-bottom:1rem}}
+</style></head>
+<body><header><strong>Веб-программирование · Лабораторные работы</strong><small>Голинский Данила · K3340</small></header><div class="layout"><aside><strong>Оглавление</strong><nav aria-label="Оглавление"><a href="#_1">Запуск</a><a href="#1-udp">1. Обмен сообщениями по UDP</a><a href="#2-tcp">2. Вычисления через TCP</a><a href="#3-html-http">3. HTML-страница по HTTP</a><a href="#4-tcp-">4. Многопользовательский TCP-чат</a><a href="#5-get-post">5. Журнал оценок с GET и POST</a><a href="#_7">Вывод</a><a href="#_8">Сборка отчёта</a></nav></aside><main><h1 id="no-1">Лабораторная работа № 1. Работа с сокетами</h1>
+<p><strong>Выполнил</strong> Голинский Данила Владимирович, группа <strong>K3340</strong>. <strong>Номер в журнале</strong> 8.</p>
+<p>Цель работы — реализовать обмен данными между процессами по UDP и TCP, передать HTML-страницу по HTTP и организовать переписку нескольких клиентов через один сервер.</p>
+<h2 id="_1">Запуск</h2>
+<p>Команды ниже выполняются из папки <code>Lr1</code>. Для всех пяти заданий достаточно стандартной библиотеки Python 3. Сначала запустите сервер. Для заданий 1, 2 и 4 откройте второй терминал в той же папке и запустите клиент. Серверы принимают подключения на этом компьютере, остановка — <strong>Ctrl+C</strong>.</p>
+<p>Адрес <code>127.0.0.1</code> указывает на компьютер читателя. Чтобы открыть страницу или заполнить журнал, сначала запустите соответствующий сервер у себя. На GitHub Pages результаты можно посмотреть прямо в разделах «Пример работы».</p>
+<p>На компьютере автора в каждой новой вкладке PowerShell сначала перейдите в каталог с заданиями:</p>
+<pre><code class="language-powershell">cd 'C:\Users\danil\Documents\Codex\web-lr1-pr\students\k3340\Golinskii_Danila\Lr1'
+</code></pre>
+<p>При запуске из другого клона откройте его папку <code>students/k3340/Golinskii_Danila/Lr1</code>. В каждом примере оставьте первый терминал с сервером открытым до завершения проверки.</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Запуск сервера</th>
+<th>Подключение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>python task1/server.py</code></td>
+<td><code>python task1/client.py</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>python task2/server.py</code></td>
+<td><code>python task2/client.py</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>python task3/server.py</code></td>
+<td>Открыть локально <code>http://127.0.0.1:8003/</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>python task4/server.py</code></td>
+<td><code>python task4/client.py</code> в отдельном терминале каждого участника</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>python task5/server.py</code></td>
+<td>Открыть локально <code>http://127.0.0.1:8005/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-udp">1. Обмен сообщениями по UDP</h2>
+<p>Сервер привязывает сокет <code>SOCK_DGRAM</code> к порту 8001. Клиент отправляет одну датаграмму функцией <code>sendto()</code>. Вызов <code>recvfrom()</code> возвращает серверу сообщение и адрес отправителя. По этому адресу сервер отправляет ответ. Клиент ожидает его до трёх секунд.</p>
+<table>
+<thead>
+<tr>
+<th>Что наблюдаем</th>
+<th>Полученный текст</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сервер выводит адрес отправителя и текст запроса</td>
+<td><code>Hello, server</code></td>
+</tr>
+<tr>
+<td>Клиент выводит ответ</td>
+<td><code>Hello, client</code></td>
+</tr>
+</tbody>
+</table>
+<p>При повторном запуске клиента тот же сервер обслужил второй запрос.</p>
+<h3 id="powershell">Команды PowerShell</h3>
+<pre><code class="language-powershell"># Терминал 1
+python task1/server.py
+
+# Терминал 2
+python task1/client.py
+</code></pre>
+<h3 id="_2">Пример работы</h3>
+<pre><code class="language-text">PS&gt; python task1/server.py
+UDP-сервер слушает 127.0.0.1:8001
+127.0.0.1:57654 — Hello, server
+127.0.0.1:57655 — Hello, server
+
+PS&gt; python task1/client.py
+Hello, client
+PS&gt; python task1/client.py
+Hello, client
+</code></pre>
+<p><img alt="Вывод терминала при проверке задания 1" src="images/task1.png" /></p>
+<h2 id="2-tcp">2. Вычисления через TCP</h2>
+<p>Номер 8 в журнале соответствует <strong>варианту 4 — площадь параллелограмма</strong>. Клиент вычисляет вариант по формуле <code>(номер − 1) % 4 + 1</code> и запрашивает основание и высоту, опущенную на него. Сервер на порту 8002 проверяет, что обе длины положительны, и вычисляет <strong>S = b · h</strong>.</p>
+<p>Для проверки введите по очереди <code>8</code>, <code>5</code> и <code>2,5</code>. Клиент отправляет строку <code>4 5 2,5</code> с переводом строки в конце. Сервер принимает десятичную запятую, вычисляет произведение и возвращает:</p>
+<pre><code class="language-text">Площадь параллелограмма = 12.5
+</code></pre>
+<p>Перевод строки указывает конец запроса. Благодаря этому сервер может прочитать запрос целиком, даже когда данные поступают несколькими частями. Для других номеров в журнале доступны три оставшиеся операции.</p>
+<table>
+<thead>
+<tr>
+<th>Вариант</th>
+<th>Контрольные данные</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Теорема Пифагора</td>
+<td>Катеты 3 и 4</td>
+<td>Гипотенуза 5</td>
+</tr>
+<tr>
+<td>2. Квадратное уравнение</td>
+<td>x² − 3x + 2 = 0</td>
+<td>Корни 1 и 2</td>
+</tr>
+<tr>
+<td>3. Площадь трапеции</td>
+<td>Основания 2 и 4, высота 3</td>
+<td>Площадь 9</td>
+</tr>
+</tbody>
+</table>
+<h3 id="powershell_1">Команды PowerShell</h3>
+<pre><code class="language-powershell"># Терминал 1
+python task2/server.py
+
+# Терминал 2
+python task2/client.py
+# Введите 8, затем 5, затем 2,5. После каждого значения нажмите Enter.
+</code></pre>
+<h3 id="_3">Пример работы</h3>
+<pre><code class="language-text">PS&gt; python task2/client.py
+Ваш номер в журнале: 8
+Вариант 4. Площадь параллелограмма
+Основание: 5
+Высота к этому основанию: 2,5
+Площадь параллелограмма = 12.5
+</code></pre>
+<p><img alt="Вывод терминала при проверке задания 2" src="images/task2.png" /></p>
+<h2 id="3-html-http">3. HTML-страница по HTTP</h2>
+<p>Браузер открывает TCP-соединение с портом 8003 и отправляет <code>GET /</code>. Сервер читает файл <code>task3/index.html</code> в байтах и формирует ответ <code>HTTP/1.1 200 OK</code>. Заголовок <code>Content-Type: text/html; charset=utf-8</code> задаёт кодировку, а <code>Content-Length</code> содержит длину файла <strong>в байтах</strong>. После пустой строки сервер отправляет содержимое файла.</p>
+<p>Главная страница показывает заголовок «Страница с HTTP-сервера». По адресу <code>/index.html</code> доступен тот же файл. Для отсутствующего пути сервер возвращает <code>404 Not Found</code>.</p>
+<h3 id="powershell_2">Команды PowerShell</h3>
+<pre><code class="language-powershell"># Терминал 1
+python task3/server.py
+
+# Терминал 2
+curl.exe -i http://127.0.0.1:8003/
+</code></pre>
+<h3 id="_4">Пример работы</h3>
+<p>Для проверки запущена копия сервера на порту 18003. При обычном запуске используйте порт 8003.</p>
+<pre><code class="language-text">PS&gt; curl.exe -i http://127.0.0.1:18003/
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 1345
+Connection: close
+
+[фрагмент тела ответа]
+&lt;h1&gt;Страница с HTTP-сервера&lt;/h1&gt;
+</code></pre>
+<p><img alt="Вывод терминала при проверке задания 3" src="images/task3.png" /></p>
+<h2 id="4-tcp-">4. Многопользовательский TCP-чат</h2>
+<p>Один сервер на порту 8004 принимает подключения. Для каждого участника он запускает поток через <code>threading.Thread</code>. Первая строка от клиента содержит имя. Сервер проверяет его уникальность без учёта регистра и сохраняет имя вместе с сокетом. Список участников защищён блокировкой. Отдельная блокировка записи для каждого сокета позволяет нескольким отправителям писать одному получателю целыми строками.</p>
+<p>Проверка с тремя экземплярами одного клиента:</p>
+<ol>
+<li>Алиса, Борис и Ева подключаются под своими именами.</li>
+<li>Алиса вводит <code>Привет!</code>. Борис и Ева получают <code>Алиса: Привет!</code>.</li>
+<li>Ева отвечает <code>Отлично!</code>. Алиса и Борис видят имя Евы перед сообщением.</li>
+<li>Команда <code>/quit</code> закрывает соединение. Сервер освобождает имя для повторного входа. Попытка занять имя активного пользователя отклоняется.</li>
+</ol>
+<h3 id="powershell_3">Команды PowerShell</h3>
+<pre><code class="language-powershell"># Терминал 1
+python task4/server.py
+
+# Терминал 2
+python task4/client.py  # введите имя Алиса
+
+# Терминал 3
+python task4/client.py  # введите имя Борис
+
+# Терминал 4
+python task4/client.py  # введите имя Ева
+</code></pre>
+<p>После входа всех участников введите в окне Алисы <code>Привет!</code>, затем <code>Как дела?</code>. Прочитайте ответы в окнах Бориса и Евы. Для выхода каждый участник вводит <code>/quit</code>.</p>
+<h3 id="_5">Пример работы</h3>
+<pre><code class="language-text">Окно Алисы (ввод)
+Привет!
+Как дела?
+
+Окно Бориса (получено)
+Алиса: Привет!
+Алиса: Как дела?
+
+Окно Евы (получено)
+Алиса: Привет!
+Алиса: Как дела?
+</code></pre>
+<p><img alt="Вывод терминала при проверке задания 4" src="images/task4.png" /></p>
+<h2 id="5-get-post">5. Журнал оценок с GET и POST</h2>
+<p>На порту 8005 запрос <code>GET /</code> возвращает форму и таблицу оценок. Отправка формы создаёт запрос <code>POST /</code>. Сервер разбирает заголовки, читает ровно <code>Content-Length</code> байт тела и извлекает поля <code>subject</code> и <code>grade</code>. Приложение принимает целые оценки от 2 до 5. После сохранения браузер получает <code>303 See Other</code> и заново загружает таблицу методом GET. Поэтому обновление страницы после записи не дублирует оценку.</p>
+<p>Чтобы проверить группировку, введите «Математика» с оценкой 5, затем «математика» с оценкой 4. В таблице появится одна строка со значениями <code>5, 4</code>. Журнал хранится рядом с сервером в <code>task5/grades.json</code>. Для каждой дисциплины записывается список оценок:</p>
+<pre><code class="language-json">{
+  &quot;Математика&quot;: [5, 4]
+}
+</code></pre>
+<p>Оценки сохраняются в течение текущего запуска. При успешном запуске сервер очищает журнал. Для остановки нажмите Ctrl+C в окне сервера. Названия дисциплин экранируются перед вставкой в HTML.</p>
+<h3 id="powershell_4">Команды PowerShell</h3>
+<pre><code class="language-powershell"># Терминал 1
+python task5/server.py
+
+# Терминал 2
+curl.exe -i --data-urlencode &quot;subject=Математика&quot; -d &quot;grade=5&quot; http://127.0.0.1:8005/
+curl.exe -i --data-urlencode &quot;subject=математика&quot; -d &quot;grade=4&quot; http://127.0.0.1:8005/
+curl.exe -i http://127.0.0.1:8005/
+Get-Content -Encoding utf8 task5/grades.json
+</code></pre>
+<h3 id="_6">Пример работы</h3>
+<p>Для проверки запущена копия сервера на порту 18005. При обычном запуске используйте порт 8005.</p>
+<pre><code class="language-text">PS&gt; curl.exe -i --data-urlencode &quot;subject=Математика&quot; -d grade=5 http://127.0.0.1:18005/
+HTTP/1.1 303 See Other
+Location: /
+
+PS&gt; curl.exe -i --data-urlencode &quot;subject=математика&quot; -d grade=4 http://127.0.0.1:18005/
+HTTP/1.1 303 See Other
+Location: /
+
+PS&gt; curl.exe -i http://127.0.0.1:18005/
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 2496
+Connection: close
+
+[фрагмент тела ответа]
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Математика&lt;/th&gt;&lt;td&gt;5, 4&lt;/td&gt;&lt;/tr&gt;
+</code></pre>
+<p><img alt="Вывод терминала при проверке задания 5" src="images/task5.png" /></p>
+<h2 id="_7">Вывод</h2>
+<p>В первом задании границу сообщения определяет сама UDP-датаграмма. В TCP-калькуляторе и чате для этой цели понадобился перевод строки, а в HTTP-журнале длину тела задаёт заголовок запроса. Потоки в чате позволяют серверу одновременно ждать сообщения от нескольких пользователей, сохраняя связь между именем отправителя и его соединением.</p>
+<h2 id="_8">Сборка отчёта</h2>
+<pre><code class="language-console">python -m pip install mkdocs==1.6.1
+python -m mkdocs build --strict
+</code></pre>
+<p>Команды сборки выполняются из личной папки <code>Golinskii_Danila</code>, где расположен <code>mkdocs.yml</code>. Результат сборки открывается в браузере из файла <code>site/index.html</code>.</p></main></div></body></html>
