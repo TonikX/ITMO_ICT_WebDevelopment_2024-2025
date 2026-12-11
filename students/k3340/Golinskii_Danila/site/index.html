@@ -7,6 +7,10 @@
 <h2 id="_1">Запуск</h2>
 <p>Команды ниже выполняются из папки <code>Lr1</code>. Для всех пяти заданий достаточно стандартной библиотеки Python 3. Сначала запустите сервер. Для заданий 1, 2 и 4 откройте второй терминал в той же папке и запустите клиент. Серверы принимают подключения на этом компьютере, остановка — <strong>Ctrl+C</strong>.</p>
 <p>Адрес <code>127.0.0.1</code> указывает на компьютер читателя. Чтобы открыть страницу или заполнить журнал, сначала запустите соответствующий сервер у себя. На GitHub Pages результаты можно посмотреть прямо в разделах «Пример работы».</p>
+<p>На компьютере автора в каждой новой вкладке PowerShell сначала перейдите в каталог с заданиями:</p>
+<pre><code class="language-powershell">cd 'C:\Users\danil\Documents\Codex\web-lr1-pr\students\k3340\Golinskii_Danila\Lr1'
+</code></pre>
+<p>При запуске из другого клона откройте его папку <code>students/k3340/Golinskii_Danila/Lr1</code>. В каждом примере оставьте первый терминал с сервером открытым до завершения проверки.</p>
 <table>
 <thead>
 <tr>
@@ -64,6 +68,13 @@
 </tbody>
 </table>
 <p>При повторном запуске клиента тот же сервер обслужил второй запрос.</p>
+<h3 id="powershell">Команды PowerShell</h3>
+<pre><code class="language-powershell"># Терминал 1
+python task1/server.py
+
+# Терминал 2
+python task1/client.py
+</code></pre>
 <h3 id="_2">Пример работы</h3>
 <pre><code class="language-text">PS&gt; python task1/server.py
 UDP-сервер слушает 127.0.0.1:8001
@@ -107,6 +118,14 @@ Hello, client
 </tr>
 </tbody>
 </table>
+<h3 id="powershell_1">Команды PowerShell</h3>
+<pre><code class="language-powershell"># Терминал 1
+python task2/server.py
+
+# Терминал 2
+python task2/client.py
+# Введите 8, затем 5, затем 2,5. После каждого значения нажмите Enter.
+</code></pre>
 <h3 id="_3">Пример работы</h3>
 <pre><code class="language-text">PS&gt; python task2/client.py
 Ваш номер в журнале: 8
@@ -118,6 +137,13 @@ Hello, client
 <h2 id="3-html-http">3. HTML-страница по HTTP</h2>
 <p>Браузер открывает TCP-соединение с портом 8003 и отправляет <code>GET /</code>. Сервер читает файл <code>task3/index.html</code> в байтах и формирует ответ <code>HTTP/1.1 200 OK</code>. Заголовок <code>Content-Type: text/html; charset=utf-8</code> задаёт кодировку, а <code>Content-Length</code> содержит длину файла <strong>в байтах</strong>. После пустой строки сервер отправляет содержимое файла.</p>
 <p>Главная страница показывает заголовок «Страница с HTTP-сервера». По адресу <code>/index.html</code> доступен тот же файл. Для отсутствующего пути сервер возвращает <code>404 Not Found</code>.</p>
+<h3 id="powershell_2">Команды PowerShell</h3>
+<pre><code class="language-powershell"># Терминал 1
+python task3/server.py
+
+# Терминал 2
+curl.exe -i http://127.0.0.1:8003/
+</code></pre>
 <h3 id="_4">Пример работы</h3>
 <p>Для проверки запущена копия сервера на порту 18003. При обычном запуске используйте порт 8003.</p>
 <pre><code class="language-text">PS&gt; curl.exe -i http://127.0.0.1:18003/
@@ -138,6 +164,20 @@ Connection: close
 <li>Ева отвечает <code>Отлично!</code>. Алиса и Борис видят имя Евы перед сообщением.</li>
 <li>Команда <code>/quit</code> закрывает соединение. Сервер освобождает имя для повторного входа. Попытка занять имя активного пользователя отклоняется.</li>
 </ol>
+<h3 id="powershell_3">Команды PowerShell</h3>
+<pre><code class="language-powershell"># Терминал 1
+python task4/server.py
+
+# Терминал 2
+python task4/client.py  # введите имя Алиса
+
+# Терминал 3
+python task4/client.py  # введите имя Борис
+
+# Терминал 4
+python task4/client.py  # введите имя Ева
+</code></pre>
+<p>После входа всех участников введите в окне Алисы <code>Привет!</code>, затем <code>Как дела?</code>. Прочитайте ответы в окнах Бориса и Евы. Для выхода каждый участник вводит <code>/quit</code>.</p>
 <h3 id="_5">Пример работы</h3>
 <pre><code class="language-text">Окно Алисы (ввод)
 Привет!
@@ -159,6 +199,16 @@ Connection: close
 }
 </code></pre>
 <p>После перезапуска сервер читает этот же файл. Названия дисциплин экранируются перед вставкой в HTML.</p>
+<h3 id="powershell_4">Команды PowerShell</h3>
+<pre><code class="language-powershell"># Терминал 1
+python task5/server.py
+
+# Терминал 2
+curl.exe -i --data-urlencode &quot;subject=Математика&quot; -d &quot;grade=5&quot; http://127.0.0.1:8005/
+curl.exe -i --data-urlencode &quot;subject=математика&quot; -d &quot;grade=4&quot; http://127.0.0.1:8005/
+curl.exe -i http://127.0.0.1:8005/
+Get-Content -Encoding utf8 task5/grades.json
+</code></pre>
 <h3 id="_6">Пример работы</h3>
 <p>Для проверки запущена копия сервера на порту 18005. При обычном запуске используйте порт 8005.</p>
 <pre><code class="language-text">PS&gt; curl.exe -i --data-urlencode &quot;subject=Математика&quot; -d grade=5 http://127.0.0.1:18005/
