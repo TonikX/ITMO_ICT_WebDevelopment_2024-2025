@@ -5,48 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Журнал оценок</title>
   <style>
-    :root { color-scheme: light; font-family: Inter, "Segoe UI", sans-serif; line-height: 1.5; background: #edf2f2; color: #172a35; }
-    body { margin: 0; }
-    main { max-width: 46rem; margin: auto; padding: 3rem 1rem; }
-    h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); margin: 0 0 1.5rem; }
-    section { background: white; padding: clamp(1rem, 4vw, 2rem); border: 1px solid #d6dfdf; margin: 1rem 0; }
-    h2 { font-size: 1.25rem; margin: 0 0 1rem; }
-    form { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
-    label { display: grid; gap: .35rem; font-weight: 600; }
-    .subject { flex: 1 1 12rem; }
-    input, select, button { box-sizing: border-box; min-height: 2.8rem; padding: .5rem .75rem; border: 1px solid #7b8d90; border-radius: .3rem; font: inherit; }
-    input { min-width: 0; width: 100%; }
-    button { border-color: #145a53; color: white; background: #145a53; font-weight: 600; cursor: pointer; }
-    :focus-visible { outline: 3px solid #086abb; outline-offset: 3px; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: .65rem .25rem; border-bottom: 1px solid #d6dfdf; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-    thead { color: #405860; }
-    .error { border-left: 4px solid #a13225; padding: .6rem 1rem; background: #fff3ef; }
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #aaa; padding: 5px 10px; text-align: left; }
+    .error { color: #a00; }
   </style>
 </head>
 <body>
   <main>
     <h1>Журнал оценок</h1>
     $notice
-    <section>
-      <h2>Добавить оценку</h2>
-      <form method="post" action="/">
-        <label class="subject">Дисциплина
-          <input type="text" name="subject" required maxlength="100">
-        </label>
-        <label>Оценка
-          <select name="grade" required>
-            <option value="">Выберите</option>
-            <option>2</option><option>3</option><option>4</option><option>5</option>
-          </select>
-        </label>
-        <button type="submit">Сохранить</button>
-      </form>
-    </section>
-    <section aria-labelledby="grades">
-      <h2 id="grades">Оценки по дисциплинам</h2>
-      $journal
-    </section>
+    <form method="post" action="/">
+      <p><label>Дисциплина <input name="subject" maxlength="100" required></label></p>
+      <p><label>Оценка
+        <select name="grade" required>
+          <option value="">Выберите</option>
+          <option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+      </label></p>
+      <button type="submit">Добавить оценку</button>
+    </form>
+    <h2>Оценки по дисциплинам</h2>
+    $journal
   </main>
 </body>
 </html>
