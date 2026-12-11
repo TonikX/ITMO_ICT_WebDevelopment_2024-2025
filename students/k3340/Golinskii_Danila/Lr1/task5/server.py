@@ -148,9 +148,14 @@ def main():
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
         server.bind(ADDRESS)
         server.listen()
+        server.settimeout(0.3)
+        STORE.unlink(missing_ok=True)
         print(f"Журнал доступен на http://{ADDRESS[0]}:{ADDRESS[1]}", flush=True)
         while True:
-            client, _ = server.accept()
+            try:
+                client, _ = server.accept()
+            except TimeoutError:
+                continue
             with client:
                 client.settimeout(5)
                 try:
