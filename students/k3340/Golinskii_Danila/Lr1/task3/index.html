@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страница с HTTP-сервера</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Segoe UI", sans-serif; color: #172a35; background: #edf2f2; }
+    body { margin: 0; padding: 8vh 1rem; }
+    main { max-width: 39rem; margin: auto; padding: clamp(1.3rem, 5vw, 3rem); background: white; border-top: 5px solid #14675f; }
+    h1 { margin: 0 0 1rem; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.15; }
+    p { line-height: 1.65; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: .75rem 1rem; border-top: 1px solid #ccd7d7; padding-top: 1.25rem; }
+    dt { color: #405860; } dd { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Страница с HTTP-сервера</h1>
+    <p>Браузер запросил страницу по TCP. Сервер прочитал файл
+      <code>index.html</code> и отправил его содержимое в теле HTTP-ответа.</p>
+    <dl>
+      <dt>Метод запроса</dt><dd><code>GET</code></dd>
+      <dt>Статус ответа</dt><dd><code>200 OK</code></dd>
+      <dt>Тип содержимого</dt><dd><code>text/html</code></dd>
+    </dl>
+  </main>
+</body>
+</html>

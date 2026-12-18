@@ -1,0 +1,9 @@
+site_name: Лабораторные работы по веб-программированию
+site_author: Голинский Данила Владимирович
+theme:
+  name: null
+  custom_dir: theme
+plugins: []
+use_directory_urls: false
+nav:
+  - ЛР 1. Работа с сокетами: index.md
