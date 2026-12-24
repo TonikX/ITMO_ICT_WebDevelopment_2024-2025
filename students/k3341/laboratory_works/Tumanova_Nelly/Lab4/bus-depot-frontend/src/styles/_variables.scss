@@ -1,0 +1,40 @@
+﻿// Цвета
+$color-bg: #ffffff;
+$color-bg-soft: #f7f7f8;
+$color-bg-hover: #efefef;
+$color-border: #e2e2e4;
+$color-text: #111111;
+$color-text-muted: #6b6b70;
+$color-text-inverse: #ffffff;
+
+// Статусы
+$status-success: #2e7d32;
+$status-success-bg: #e8f5e9;
+$status-warning: #b26a00;
+$status-warning-bg: #fff4e0;
+$status-danger: #c62828;
+$status-danger-bg: #fdecea;
+$status-neutral: #555555;
+$status-neutral-bg: #eeeeee;
+
+// Размеры
+$sidebar-width: 64px;
+$header-height: 56px;
+$content-max-width: 1280px;
+$content-padding: 24px;
+$gap-sm: 8px;
+$gap-md: 16px;
+$gap-lg: 24px;
+
+// Типографика
+$font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-size-sm: 13px;
+$font-size-base: 15px;
+$font-size-lg: 18px;
+$font-size-xl: 22px;
+
+// Радиусы и тени
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
