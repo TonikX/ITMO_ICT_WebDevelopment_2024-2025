@@ -4,7 +4,7 @@
 
 ## Схема БД
 
-Схема согласована. [ER-схема PNG](model-idef1x-airport.png) и [SVG](model-idef1x-airport.svg). Описание сущностей, связей и ключевых частей реализации находится в [модели БД]( schema-for-approval.md).
+Схема согласована. [ER-схема PNG](model-idef1x-airport.png). Описание сущностей, связей и ключевых частей реализации находится в [модели БД]( schema-for-approval.md).
 
 ## Практика 3.1 — Django ORM
 

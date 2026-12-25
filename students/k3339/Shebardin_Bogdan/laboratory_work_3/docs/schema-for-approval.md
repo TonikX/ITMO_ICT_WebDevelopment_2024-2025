@@ -2,7 +2,7 @@
 
 Статус: схема согласована; модели, миграции и API лабораторной части реализованы.
 
-ER-диаграмма: [PNG](model-idef1x-airport.png), [SVG](model-idef1x-airport.svg).
+ER-диаграмма: [PNG](model-idef1x-airport.png).
 
 ## Предметная область
 
