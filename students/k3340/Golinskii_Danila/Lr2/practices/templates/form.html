@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <div class="narrow">
+    {% if object %}<a class="back" href="{{ object.get_absolute_url }}">← К автомобилю</a>
+    {% elif form.plate %}<a class="back" href="{% url 'car_list' %}">← Все автомобили</a>
+    {% else %}<a class="back" href="{% url 'owner_list' %}">← Все владельцы</a>{% endif %}
+    <h1>{{ title }}</h1>
+    <form class="panel box" method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% if form.username %}<p class="muted">Учебная база. Используйте вымышленные личные данные и отдельный пароль.</p>{% endif %}
+      <div class="fields">
+      {% for field in form %}
+        <div {% if field.name == "username" %}class="wide"{% endif %}>
+          {{ field.label_tag }} {% if not field.field.required %}<span class="optional">необязательно</span>{% endif %}
+          {{ field }}
+          {{ field.errors }}
+          {% if field.name == 'password1' %}<small>Минимум 8 символов. Не используйте имя или только цифры.</small>{% endif %}
+        </div>
+      {% endfor %}
+      </div>
+      <button>{% if object %}Сохранить изменения{% else %}Добавить в реестр{% endif %}</button>
+    </form>
+  </div>
+{% endblock %}

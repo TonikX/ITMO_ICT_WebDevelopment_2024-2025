@@ -1,0 +1,16 @@
+<section class="panel box">
+  <h2>История владения</h2>
+  {% for entry in history %}
+    <article>
+      {% if owner %}
+        <a href="{{ entry.car.get_absolute_url }}">{{ entry.car }}</a>
+      {% else %}
+        <a href="{{ entry.owner.get_absolute_url }}">{{ entry.owner }}</a>
+      {% endif %}
+      <small>{{ entry.start_date|date:"d.m.Y H:i" }} — {% if entry.end_date %}{{ entry.end_date|date:"d.m.Y H:i" }}{% else %}по настоящее время{% endif %}</small>
+    </article>
+  {% empty %}
+    <p class="muted">Периодов владения пока нет.</p>
+  {% endfor %}
+  {% if user.is_staff %}<a class="more" href="{% url 'admin:project_first_app_ownership_add' %}?{% if owner %}owner={{ owner.pk }}{% else %}car={{ car.pk }}{% endif %}">Добавить период ↗</a>{% endif %}
+</section>

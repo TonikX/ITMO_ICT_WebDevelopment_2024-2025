@@ -1,0 +1,10 @@
+{% extends "base.jinja" %}
+{% block title %}Нет доступа{% endblock %}
+{% block content %}
+<section class="panel stack editor">
+  <small>Ошибка 403</small>
+  <h1>Нет доступа</h1>
+  <p>Для этого действия у вашей учётной записи нет прав.</p>
+  <div><a class="primary" href="{{ url('board') }}">К заданиям</a></div>
+</section>
+{% endblock %}

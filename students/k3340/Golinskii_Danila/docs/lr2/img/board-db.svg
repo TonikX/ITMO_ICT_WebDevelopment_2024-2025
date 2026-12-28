@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="472" viewBox="0 0 900 472" role="img" aria-labelledby="name">
+  <title id="name">Схема связей доски домашних заданий</title>
+  <style>
+    text {font: 17px 'Segoe UI', sans-serif;fill: #3a526a}
+    .name {font-weight: 700;font-size: 19px;fill: #18395c}
+    .rel {font-weight: 600;font-size: 16px;fill: #2562a4}
+    path {stroke:#5f8cb7;stroke-width:2;fill:none;stroke-linejoin:round}
+  </style>
+  <rect width="100%" height="100%" fill="#f6f9fd"/>
+  <g transform="translate(24 26)">
+    <rect width="242" height="110" rx="10" fill="white" stroke="#bfd3eb"/>
+    <text class="name" x="16" y="29">SchoolClass · Класс</text>
+    <path d="M16 42h210" style="stroke:#e0eaf4"/>
+    <text x="16" y="67">id</text>
+    <text x="16" y="92">name</text>
+  </g>
+  <g transform="translate(24 285)">
+    <rect width="242" height="135" rx="10" fill="white" stroke="#bfd3eb"/>
+    <text class="name" x="16" y="29">User · Пользователь</text>
+    <path d="M16 42h210" style="stroke:#e0eaf4"/>
+    <text x="16" y="67">id, username, is_staff</text>
+    <text x="16" y="92">first_name, last_name</text>
+    <text x="16" y="117">school_class_id</text>
+  </g>
+  <g transform="translate(329 26)">
+    <rect width="242" height="160" rx="10" fill="white" stroke="#bfd3eb"/>
+    <text class="name" x="16" y="29">Assignment · Задание</text>
+    <path d="M16 42h210" style="stroke:#e0eaf4"/>
+    <text x="16" y="67">id, title, text, penalties</text>
+    <text x="16" y="92">school_class_id</text>
+    <text x="16" y="117">subject_id, teacher_id</text>
+    <text x="16" y="142">issued_at, due_at</text>
+  </g>
+  <g transform="translate(634 26)">
+    <rect width="242" height="110" rx="10" fill="white" stroke="#bfd3eb"/>
+    <text class="name" x="16" y="29">Subject · Предмет</text>
+    <path d="M16 42h210" style="stroke:#e0eaf4"/>
+    <text x="16" y="67">id</text>
+    <text x="16" y="92">name</text>
+  </g>
+  <g transform="translate(634 285)">
+    <rect width="242" height="135" rx="10" fill="white" stroke="#bfd3eb"/>
+    <text class="name" x="16" y="29">Submission · Ответ</text>
+    <path d="M16 42h210" style="stroke:#e0eaf4"/>
+    <text x="16" y="67">id, assignment_id</text>
+    <text x="16" y="92">student_id, text</text>
+    <text x="16" y="117">submitted_at, grade</text>
+  </g>
+  <path d="M266 105H329"/>
+  <text class="rel" x="274" y="97">1</text>
+  <text class="rel" x="306" y="97">N</text>
+  <path d="M144 136V285"/>
+  <text class="rel" x="153" y="156">1</text>
+  <text class="rel" x="153" y="274">N</text>
+  <text class="rel" x="159" y="219">ученики</text>
+  <path d="M634 105H571"/>
+  <text class="rel" x="616" y="97">1</text>
+  <text class="rel" x="577" y="97">N</text>
+  <path d="M266 322H418V186"/>
+  <text class="rel" x="273" y="314">1</text>
+  <text class="rel" x="427" y="206">N</text>
+  <text class="rel" x="284" y="267">преподаватель</text>
+  <path d="M510 186V235H755V285"/>
+  <text class="rel" x="518" y="206">1</text>
+  <text class="rel" x="765" y="275">N</text>
+  <text class="rel" x="552" y="226">ответы на задание</text>
+  <path d="M266 380H634"/>
+  <text class="rel" x="274" y="372">1</text>
+  <text class="rel" x="611" y="372">N</text>
+  <text class="rel" x="413" y="371">ученик</text>
+</svg>

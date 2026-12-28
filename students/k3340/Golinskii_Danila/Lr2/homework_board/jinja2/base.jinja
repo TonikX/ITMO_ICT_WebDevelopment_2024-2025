@@ -1,0 +1,44 @@
+{% from "ui.jinja" import icon %}
+{% set user = request.user %}
+{% set route = request.resolver_match.url_name %}
+{% set teacher = user.is_authenticated and (user.is_staff or user.is_superuser) %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Домашние задания{% endblock %} · Параграф</title>
+  <link rel="icon" href="{{ static('brand.svg') }}">
+  <link rel="stylesheet" href="{{ static('style.css') }}">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="{{ url('board') }}"><img src="{{ static('brand.svg') }}" width="36" height="36" alt="">Параграф</a>
+    {% if user.is_authenticated %}
+    <nav>
+      <a class="{{ 'current' if route not in ['grades','journal'] }}" href="{{ url('board') }}">{{ icon('grid',18) }}Задания</a>
+      {% if teacher %}
+        {% if user.can_view_submissions %}<a class="{{ 'current' if route == 'journal' }}" href="{{ url('journal') }}">{{ icon('journal',18) }}Журнал</a>{% endif %}
+        {% if user.is_staff %}<a href="{{ url('admin:index') }}">{{ icon('gear',18) }}Админка</a>{% endif %}
+      {% else %}
+        <a class="{{ 'current' if route == 'grades' }}" href="{{ url('grades') }}">{{ icon('chart',18) }}Мои оценки</a>
+      {% endif %}
+    </nav>
+    <div class="profile">
+      <span class="avatar">{{ user.initials }}</span>
+      <div><b>{{ user.full_name }}</b><small>{% if user.is_superuser %}Администратор{% elif teacher %}Учитель{% elif user.school_class %}{{ user.school_class }} класс{% else %}Ученик{% endif %}</small></div>
+      <form method="post" action="{{ url('logout') }}">{{ csrf_input }}<button class="logout" title="Выйти" aria-label="Выйти">{{ icon('logout') }}</button></form>
+    </div>
+    {% else %}
+      <a class="guest-link" href="{{ url('login' if route == 'register' else 'register') }}">{{ 'Войти' if route == 'register' else 'Регистрация' }} {{ icon('right',16) }}</a>
+    {% endif %}
+  </div>
+</header>
+<main class="wrap">
+  {% for message in messages %}<div class="notice" role="status">{{ icon('check') }} {{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap"><span>Параграф</span><span>Время указано по Москве</span></footer>
+</body>
+</html>

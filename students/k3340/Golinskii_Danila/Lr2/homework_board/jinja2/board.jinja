@@ -1,0 +1,72 @@
+{% extends "base.jinja" %}
+{% from "ui.jinja" import subject_badge, icon %}
+{% block content %}
+{% set labels = {'todo': 'Без ответов' if teacher else 'К выполнению',
+                 'pending': 'На проверке', 'graded': 'Проверено' if teacher else 'Оценено'} %}
+<section class="hero blue">
+  <div class="today">{{ icon('calendar',17) }}{{ now()|date('l, j E')|capitalize }}</div>
+  <h1>Домашние задания</h1>
+  <div class="stats">
+    {% for key, label in labels.items() %}
+    <a href="?status={{ key }}"><strong>{{ stats[key] }}</strong> {{ label }}</a>
+    {% endfor %}
+  </div>
+  <img src="{{ static('book.svg') }}" alt="">
+</section>
+<div class="section-head">
+  <h2>Все задания <span class="number">{{ page_obj.paginator.count }}</span></h2>
+  {% if user.can_create_assignment %}<a class="primary" href="{{ url('assignment_create') }}">{{ icon('plus',18) }}Добавить задание</a>
+  {% else %}<span class="sort">{{ icon('sort',17) }} Сначала ближайшие</span>{% endif %}
+</div>
+<form class="filters" method="get">
+  <label class="search">{{ icon('search') }}<input type="search" name="q" value="{{ q }}" aria-label="Поиск заданий" placeholder="Поиск по заданиям"></label>
+  <select name="subject" aria-label="Предмет">
+    <option value="">Все предметы</option>
+    {% for item in subjects %}<option value="{{ item.pk }}" {{ 'selected' if subject == item.pk|string }}>{{ item.name }}</option>{% endfor %}
+  </select>
+  <select name="due" aria-label="Срок">
+    <option value="">Все сроки</option>
+    {% for key, name in [('today','Сегодня'),('week','Ближайшие 7 дней'),('upcoming','Срок не истёк'),('overdue','Срок истёк')] %}
+    <option value="{{ key }}" {{ 'selected' if key == due }}>{{ name }}</option>
+    {% endfor %}
+  </select>
+  <select name="status" aria-label="Статус">
+    <option value="">Все статусы</option>
+    {% for key, label in labels.items() %}<option value="{{ key }}" {{ 'selected' if status == key }}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="primary">Найти</button>
+  {% if q or subject or status or due %}<a class="reset" href="{{ url('board') }}">Сбросить</a>{% endif %}
+</form>
+<div class="cards">
+  {% for a in page_obj %}
+  <a class="task panel" href="{{ url('detail', args=[a.pk]) }}">
+    <div class="row">
+      {{ subject_badge(a.subject.name) }}
+      <div class="who"><b>{{ a.subject }}</b><small>{{ a.school_class ~ ' класс' if teacher else a.teacher.full_name }}</small></div>
+      <span class="status {{ a.status }}">{{ ('Оценка ' ~ a.grade) if a.grade and not teacher else labels[a.status] }}</span>
+    </div>
+    <h3>{{ a.title }}</h3>
+    <p>{{ a.text }}</p>
+    <div class="deadline {{ 'late' if a.is_overdue and a.status == 'todo' }}">
+      {{ icon('clock',17) }} До {{ a.due_at|date }}
+      {% if teacher %}<span class="count">{{ icon('users',16) }}{{ a.submission_count }}</span>{% endif %}
+      <span class="arrow">{{ icon('right') }}</span>
+    </div>
+  </a>
+  {% else %}
+  <div class="panel empty"><h3>Заданий не найдено</h3>
+    {% if q or subject or status or due %}<a href="{{ url('board') }}">Сбросить фильтры</a>{% else %}Здесь появятся выданные задания.{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% if page_obj.paginator.num_pages > 1 %}
+{% set path = '?' ~ (query_string ~ '&' if query_string else '') ~ 'page=' %}
+<nav class="pages" aria-label="Страницы">
+  {% if page_obj.has_previous() %}<a href="{{ path }}{{ page_obj.previous_page_number() }}" aria-label="Назад">{{ icon('left',16) }}</a>{% endif %}
+  {% for n in page_obj.paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1) %}
+    {% if n is number %}<a href="{{ path }}{{ n }}" class="{{ 'active' if n == page_obj.number }}">{{ n }}</a>{% else %}{{ n }}{% endif %}
+  {% endfor %}
+  {% if page_obj.has_next() %}<a href="{{ path }}{{ page_obj.next_page_number() }}" aria-label="Вперёд">{{ icon('right',16) }}</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

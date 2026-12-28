@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Реестр{% endblock %} · АвтоРеестр</title>
+  <link rel="icon" href="{% static 'mark.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'registry.css' %}">
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="{% url 'owner_list' %}"><img src="{% static 'mark.svg' %}" alt="" width="34" height="34">АвтоРеестр</a>
+      <nav aria-label="Разделы">
+        <a {% if '/cars/' not in request.path %}aria-current="page"{% endif %} href="{% url 'owner_list' %}">Владельцы</a>
+        <a {% if '/cars/' in request.path %}aria-current="page"{% endif %} href="{% url 'car_list' %}">Автомобили</a>
+      </nav>
+      <div class="access">
+        {% if user.is_authenticated %}
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">Админка ↗</a>
+          {% else %}<a href="{{ user.get_absolute_url }}">Моя карточка</a>{% endif %}
+          <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="link">Выйти</button></form>
+        {% else %}
+          <a href="{% url 'admin:index' %}">Админка ↗</a>
+          <a class="login" href="{% url 'login' %}?next={{ request.path|urlencode }}">Войти</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    {% for message in messages %}<p role="status" class="notice">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap"><span>АвтоРеестр · Учебная база</span><span>Голинский Данила / K3340</span></footer>
+</body>
+</html>

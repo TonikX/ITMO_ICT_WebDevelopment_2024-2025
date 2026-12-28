@@ -1,0 +1,41 @@
+{% extends "base.jinja" %}
+{% from "ui.jinja" import mark, back, admin_link %}
+{% block title %}Журнал класса{% endblock %}
+{% block content %}
+{{ back() }}
+<div class="section-head">
+  <h1>Журнал класса</h1>
+  <form class="filters" method="get">
+    <select name="school_class" aria-label="Класс">
+      {% for c in classes %}<option value="{{ c.pk }}" {{ 'selected' if c == selected_class }}>{{ c }} класс</option>{% endfor %}
+    </select>
+    <select name="subject" aria-label="Предмет">
+      <option value="">Все предметы</option>
+      {% for s in subjects %}<option value="{{ s.pk }}" {{ 'selected' if s == selected_subject }}>{{ s }}</option>{% endfor %}
+    </select>
+    <button class="primary">Показать</button>
+  </form>
+</div>
+{% if selected_class %}
+<p class="muted">Нажмите на оценку или «На проверке», чтобы открыть ответ в Django Admin.</p>
+<div class="panel scroll">
+  <table class="journal">
+    <thead><tr>
+      <th>Ученики · {{ selected_class }}<small>Всего {{ rows|length }}</small></th>
+      {% for a in assignments %}<th><small>{{ a.subject }}</small><a href="{{ url('detail', args=[a.pk]) }}">{{ a.title }}</a></th>
+      {% else %}<th>Нет заданий по выбранному предмету</th>{% endfor %}
+    </tr></thead>
+    <tbody>
+      {% for pupil, cells in rows %}
+      <tr>
+        <td><div class="row"><span class="avatar">{{ pupil.initials }}</span>{{ pupil.full_name }}</div></td>
+        {% for s in cells %}
+          <td>{% if s %}<a href="{{ admin_link(s) }}" aria-label="{{ pupil.full_name }}, {{ s.assignment.title }}, {{ s.grade or 'на проверке' }}">{{ mark(s) }}</a>{% else %}{{ mark(s) }}{% endif %}</td>
+        {% else %}<td>—</td>{% endfor %}
+      </tr>
+      {% else %}<tr><td colspan="{{ assignments|length + 1 }}">В классе ещё нет учеников.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<div class="empty panel">Классы появятся после создания заданий.</div>{% endif %}
+{% endblock %}

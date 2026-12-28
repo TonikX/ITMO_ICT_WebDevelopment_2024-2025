@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/></symbol>
+  <symbol id="journal" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 10h18M3 15h18M9 10v10M15 10v10"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><path d="M10 3l1-1h2l1 1 1 2 3-.1 2 3-1 2 2 1v3l-2 1 1 2-2 3-3-.5-1 2h-4l-1-2-3 .5-2-3 1-2-2-1v-3l2-1-1-2 2-3 3 .1z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+  <symbol id="logout" viewBox="0 0 24 24"><path d="M9 4H4v16h5M9 12h12m-5-5 5 5-5 5"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4M8 14h1m3 0h1m3 0h.1M8 17h1"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5"/></symbol>
+  <symbol id="sort" viewBox="0 0 24 24"><path d="M7 3v18l-4-4M7 21l4-4M12 5h9m-9 5h6m-6 5h3"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8zM21 3 11 13"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L10 14m-1-9H4v15h15v-5"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M15 5l4 4M4 16l13-13 4 4-13 13-5 1z"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M15 21v-2a6 5 0 0 0-12 0v2M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 5a4 4 0 0 1 0 7m1 3q4 1 3 6"/></symbol>
+  <symbol id="math" viewBox="0 0 24 24"><path d="M3 7h7M6.5 3.5v7M15 7h6M4 15l5 5M4 20l5-5M15 16h6M15 19h6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1zM12 6v14"/></symbol>
+  <symbol id="atom" viewBox="0 0 24 24"><path d="M20.5 20.5C16 25 0 9 3.5 3.5S25 16 20.5 20.5zM3.5 20.5C-1 16 16-1 20.5 3.5S8 25 3.5 20.5z M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></symbol>
+  <symbol id="world" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20"/></symbol>
+  <symbol id="museum" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6zM5 12v6M10 12v6M14 12v6M19 12v6M2 21h20"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 4l-4 16"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M3 21l12-12M6 17C0 2 14 6 21 3c-1 9-1 20-15 14"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6 2V5"/></symbol>
+</svg>

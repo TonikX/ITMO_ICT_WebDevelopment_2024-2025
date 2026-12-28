@@ -1,0 +1,22 @@
+{% extends "base.jinja" %}
+{% from "ui.jinja" import field, form_errors, icon %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="auth panel">
+  <div class="welcome blue">
+    <img src="{{ static('book.svg') }}" alt="">
+    <h1>Домашние задания</h1>
+    <p>Все предметы, сроки и оценки<br>в одном месте.</p>
+  </div>
+  <form method="post" class="stack">
+    {{ csrf_input }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <h1>Вход в аккаунт</h1>
+    {{ form_errors(form) }}
+    {{ field(form.username, 'Логин') }}
+    {{ field(form.password) }}
+    <button class="primary">Войти {{ icon('right') }}</button>
+    <p class="muted">Впервые здесь? <a href="{{ url('register') }}">Зарегистрироваться</a></p>
+  </form>
+</div>
+{% endblock %}

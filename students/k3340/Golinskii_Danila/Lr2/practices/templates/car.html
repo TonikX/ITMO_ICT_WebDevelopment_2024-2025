@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ car }}{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'car_list' %}">← Все автомобили</a>
+  <div class="titlebar">
+    <h1>{{ car.brand }} {{ car.model }}</h1>
+    <div class="actions">
+      <a class="button" href="{% url 'car_update' car.pk %}">Изменить</a>
+      <a class="button warning" href="{% url 'car_delete' car.pk %}">Удалить</a>
+    </div>
+  </div>
+  <div class="columns">
+    <section class="panel box">
+      <h2>Карточка автомобиля</h2>
+      <dl>
+        <dt>Госномер</dt><dd><span class="plate">{{ car.plate }}</span></dd>
+        <dt>Марка</dt><dd>{{ car.brand }}</dd>
+        <dt>Модель</dt><dd>{{ car.model }}</dd>
+        <dt>Цвет</dt><dd>{{ car.color|default:"Не указан" }}</dd>
+      </dl>
+    </section>
+    {% include "history.html" %}
+  </div>
+{% endblock %}

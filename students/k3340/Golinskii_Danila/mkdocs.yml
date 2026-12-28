@@ -1,0 +1,19 @@
+site_name: Лабораторные работы по веб-программированию
+site_author: Голинский Данила Владимирович
+theme:
+  name: null
+  custom_dir: theme
+plugins: []
+use_directory_urls: false
+markdown_extensions:
+  - attr_list
+  - toc:
+      toc_depth: 2
+nav:
+  - ЛР 1. Работа с сокетами: index.md
+  - Практика 2.1: lr2/practice1.md
+  - Практика 2.2: lr2/practice2.md
+  - Практика 2.3: lr2/practice3.md
+  - ЛР 2. Доска заданий: lr2/index.md
+  - Интерфейсы и права: lr2/interfaces.md
+  - Проверка и защита: lr2/defence.md

@@ -1,0 +1,34 @@
+{% macro icon(name, size=20) -%}
+<svg class="icon" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <use href="{{ static('icons.svg') }}#{{ name }}"></use>
+</svg>
+{%- endmacro %}
+
+{% macro subject_badge(name) %}
+{% set symbol = {'Математика':'math','Литература':'book','Физика':'atom','Английский язык':'world',
+                 'История':'museum','Информатика':'code','Биология':'leaf','География':'map'}.get(name,'book') %}
+<span class="subject-icon {{ symbol }}">{{ icon(symbol,23) }}</span>
+{% endmacro %}
+
+{% macro field(f, label=None, hint='') %}
+<div class="field">
+  <label for="{{ f.id_for_label }}">{{ label or f.label }}</label>
+  {{ f.as_widget() }}
+  {% if hint %}<small>{{ hint }}</small>{% endif %}
+  {% for error in f.errors %}<div class="error" role="alert">{{ error }}</div>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro form_errors(form) %}
+  {% for error in form.non_field_errors() %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+{% endmacro %}
+
+{% macro back() %}<a class="back" href="{{ url('board') }}">{{ icon('left',16) }} Все задания</a>{% endmacro %}
+
+{% macro mark(s) -%}
+{% if not s %}<span class="missing">Не сдано</span>
+{% elif s.grade is none %}<span class="status pending">На проверке</span>
+{% else %}<strong class="mark g{{ s.grade }}">{{ s.grade }}</strong>{% endif %}
+{%- endmacro %}
+
+{% macro admin_link(s) -%}{{ url('admin:board_submission_change', args=[s.pk]) }}{%- endmacro %}

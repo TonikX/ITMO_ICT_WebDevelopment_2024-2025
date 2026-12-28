@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ owner }}{% endblock %}
+{% block content %}
+  <a class="back" href="{% url 'owner_list' %}">← Все владельцы</a>
+  <div class="titlebar">
+    <div><h1>{{ owner }}</h1>{% if owner.is_dealership_owner %}<p class="muted">Владелец автосалона</p>{% endif %}</div>
+    {% if user.is_staff %}<a class="button" href="{% url 'admin:project_first_app_carowner_change' owner.pk %}">Изменить в админке ↗</a>{% endif %}
+  </div>
+  <div class="columns">
+    <section class="panel box">
+      <h2>Личные данные</h2>
+      <dl>
+        <dt>Логин</dt><dd>@{{ owner.username }}</dd>
+        <dt>Дата рождения</dt><dd>{{ owner.birth_date|date:"d.m.Y"|default:"Не указана" }}</dd>
+        {% if show_private %}
+          <dt>Номер паспорта</dt><dd>{{ owner.passport_number|default:"Не указан" }}</dd>
+          <dt>Домашний адрес</dt><dd>{{ owner.address|default:"Не указан" }}</dd>
+          <dt>Национальность</dt><dd>{{ owner.nationality|default:"Не указана" }}</dd>
+        {% endif %}
+      </dl>
+      {% if not show_private %}<p class="muted">Паспорт, адрес и национальность видны владельцу и сотрудникам.</p>{% endif %}
+      <h2>Водительские удостоверения</h2>
+      {% for license in owner.licenses.all %}
+        <article><span class="chip">{{ license.category }}</span> {% if show_private %}{{ license.number }}{% endif %}
+          <small>Выдано {{ license.issued_at|date:"d.m.Y H:i" }}</small>
+        </article>
+      {% empty %}<p class="muted">Удостоверения ещё не добавлены.</p>{% endfor %}
+      {% if user.is_staff %}<a class="more" href="{% url 'admin:project_first_app_drivinglicense_add' %}?owner={{ owner.pk }}">Добавить удостоверение ↗</a>{% endif %}
+    </section>
+    {% include "history.html" %}
+  </div>
+{% endblock %}
