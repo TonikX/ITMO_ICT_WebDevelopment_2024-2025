@@ -1,0 +1,23 @@
+{% extends "list_base.html" %}
+{% block heading %}Владельцы{% endblock %}
+{% block results %}
+  <table>
+    <thead><tr><th>Владелец</th><th>Дата рождения</th><th>Автомобили</th><th>Права</th><th></th></tr></thead>
+    <tbody>
+    {% for owner in owners %}
+      <tr>
+        <td><a class="rowlink" href="{{ owner.get_absolute_url }}">
+          <span class="avatar tone-{{ owner.pk|divisibleby:2|yesno:'a,b' }}">{{ owner.first_name|first }}{{ owner.last_name|first }}</span>
+          <span>{{ owner }}<small>@{{ owner.username }}{% if owner.is_dealership_owner %} · Владелец автосалона{% endif %}</small></span>
+        </a></td>
+        <td data-field="Дата рождения">{{ owner.birth_date|date:"d.m.Y"|default:"—" }}</td>
+        <td data-field="Автомобили"><span class="count">{{ owner.car_count }}</span></td>
+        <td data-field="Права">{% for license in owner.licenses.all %}<span class="chip">{{ license.category }}</span> {% empty %}—{% endfor %}</td>
+        <td class="arrow" aria-hidden="true">›</td>
+      </tr>
+    {% empty %}
+      <tr><td class="empty" colspan="5">Нет подходящих владельцев. Измените условия поиска или добавьте запись.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

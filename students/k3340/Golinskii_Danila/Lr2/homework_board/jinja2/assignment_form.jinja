@@ -1,0 +1,18 @@
+{% extends "base.jinja" %}
+{% from "ui.jinja" import field, form_errors, back, icon %}
+{% block title %}{{ 'Изменить задание' if assignment else 'Новое задание' }}{% endblock %}
+{% block content %}
+{{ back() }}
+<form class="panel stack editor" method="post">
+  {{ csrf_input }}
+  <h1>{{ self.title() }}</h1>
+  {{ form_errors(form) }}
+  {{ field(form.title) }}
+  <div class="pair">{{ field(form.subject) }}{{ field(form.school_class) }}</div>
+  <div class="pair">{{ field(form.issued_at) }}{{ field(form.due_at) }}</div>
+  {{ field(form.text) }}{{ field(form.penalties) }}
+  <div class="row"><button class="primary">{{ icon('check') }}{{ 'Сохранить изменения' if assignment else 'Создать задание' }}</button>
+    <a href="{{ url('detail', args=[assignment.pk]) if assignment else url('board') }}">Отмена</a>
+  </div>
+</form>
+{% endblock %}

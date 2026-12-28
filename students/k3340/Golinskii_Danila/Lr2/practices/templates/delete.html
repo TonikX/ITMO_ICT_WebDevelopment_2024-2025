@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Удаление автомобиля{% endblock %}
+{% block content %}
+  <section class="narrow">
+    <a class="back" href="{{ car.get_absolute_url }}">← К автомобилю</a>
+    <h1>Удалить автомобиль?</h1>
+    <form method="post" class="panel box">
+      {% csrf_token %}
+      <h2>{{ car }}</h2>
+      <p>Автомобиль и вся его история владения будут удалены без возможности восстановления. Данные владельцев сохранятся.</p>
+      <div class="actions">
+        <button class="danger">Удалить автомобиль</button>
+        <a class="button paper" href="{{ car.get_absolute_url }}">Отмена</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

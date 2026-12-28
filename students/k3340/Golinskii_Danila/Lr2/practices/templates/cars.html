@@ -1,0 +1,27 @@
+{% extends "list_base.html" %}
+{% block heading %}Автомобили{% endblock %}
+{% block results %}
+  <table>
+    <thead><tr><th>Автомобиль</th><th>Госномер</th><th>Цвет</th><th>Владельцы</th><th></th></tr></thead>
+    <tbody>
+    {% for car in cars %}
+      <tr>
+        <td><a class="rowlink" href="{{ car.get_absolute_url }}">
+          <span class="car-icon" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8">
+              <path d="M4 23v-7l3-3 3-6h12l3 6 3 3v7zm3-10h18m-18 5h4m10 0h4M7 23v3m18-3v3"/>
+            </svg>
+          </span>
+          <span>{{ car.brand }} {{ car.model }}</span>
+        </a></td>
+        <td data-field="Госномер"><span class="plate">{{ car.plate }}</span></td>
+        <td data-field="Цвет">{{ car.color|default:"—" }}</td>
+        <td data-field="Владельцы"><span class="count">{{ car.owner_count }}</span></td>
+        <td class="arrow" aria-hidden="true">›</td>
+      </tr>
+    {% empty %}
+      <tr><td class="empty" colspan="5">Нет подходящих автомобилей. Измените условия поиска или добавьте запись.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

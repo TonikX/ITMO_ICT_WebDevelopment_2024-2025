@@ -1,0 +1,50 @@
+{% extends "base.jinja" %}
+{% from "ui.jinja" import subject_badge, icon, field, form_errors, back, mark, admin_link %}
+{% set a = assignment %}
+{% block title %}{{ a.title }}{% endblock %}
+{% block content %}
+{{ back() }}
+<div class="columns">
+  <article class="panel stack">
+    <div class="row">
+      {{ subject_badge(a.subject.name) }}
+      <div class="who"><b>{{ a.subject }}</b><small>{{ a.teacher.full_name }} · {{ a.school_class }} класс</small></div>
+      {% if can_edit %}<a class="edit" href="{{ url('assignment_edit',args=[a.pk]) }}">{{ icon('edit',17) }} Изменить</a>{% endif %}
+    </div>
+    <h1>{{ a.title }}</h1>
+    <p class="prose">{{ a.text }}</p>
+    {% if teacher %}
+      {% if user.can_view_submissions %}
+      <div class="split"><h2>Ответы учеников <span class="number">{{ submissions|length }}</span></h2></div>
+      {% for s in submissions %}
+        <section class="response">
+          <div class="row"><b>{{ s.student.full_name }}</b>{{ mark(s) }}</div>
+          <small>{{ s.submitted_at|date }} {% if s.is_late %}<span class="late">· Сдано с опозданием</span>{% endif %}</small>
+          <p class="prose">{{ s.text }}</p>
+          <a href="{{ admin_link(s) }}">{{ 'Изменить оценку' if s.grade else 'Поставить оценку' }} {{ icon('external',16) }}</a>
+        </section>
+      {% else %}<p class="muted">Пока никто не отправил ответ.</p>{% endfor %}
+      {% endif %}
+    {% else %}
+    <div class="split row"><h2>Мой ответ</h2>{{ mark(submission) }}</div>
+    {% if submission %}
+      <small>Отправлено {{ submission.submitted_at|date }} {% if submission.is_late %}<span class="late">· Сдано с опозданием</span>{% endif %}</small>
+    {% endif %}
+    {% if form %}
+      <form method="post" class="stack answer">
+        {{ csrf_input }}{{ form_errors(form) }}{{ field(form.text, 'Текст ответа') }}
+        <div><button class="primary">{{ icon('send',18) }}{{ 'Обновить ответ' if submission else 'Отправить ответ' }}</button></div>
+      </form>
+    {% else %}<p class="prose">{{ submission.text }}</p><small>Работа проверена. Ответ больше нельзя изменить.</small>{% endif %}
+    {% endif %}
+  </article>
+  <aside class="panel stack">
+    <h2>Сроки выполнения</h2>
+    <div class="time"><small>Дата выдачи</small>{{ a.issued_at|date('j E Y, H:i') }}</div>
+    <div class="time end"><small>Сдать до</small>{{ a.due_at|date('j E Y, H:i') }}</div>
+    <span class="muted">На выполнение · {{ a.duration }}</span>
+    {% if a.is_overdue %}<span class="late">Срок сдачи истёк</span>{% endif %}
+    <div class="split"><h3>Условия и штрафы</h3><p class="prose">{{ a.penalties }}</p></div>
+  </aside>
+</div>
+{% endblock %}

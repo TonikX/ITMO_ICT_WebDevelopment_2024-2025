@@ -1,6 +1,65 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ page.title }} — {{ config.site_name }}</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#172c39;font:17px/1.6 system-ui,sans-serif}header{background:#183b49;color:white;padding:1rem max(5vw,1rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header small{color:#d1e6e8}.layout{max-width:83rem;margin:auto;display:grid;grid-template-columns:16rem minmax(0,1fr);gap:3rem;padding:2rem}aside{align-self:start;position:sticky;top:1rem;max-height:92vh;overflow:auto}aside nav{display:grid;gap:.45rem;margin-top:.7rem}a{color:#14616d}aside a{text-decoration:none}aside a:hover{text-decoration:underline}main{min-width:0}img{max-width:100%;height:auto;border-radius:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;padding:1rem;background:#edf3f4}table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #cad7db;padding:.5rem}h1,h2{line-height:1.25}h2{margin-top:2.5rem}@media(max-width:850px){.layout{display:block;padding:1rem}aside{position:static;max-height:none;border-bottom:1px solid #cad7db;padding-bottom:1rem}}
-</style></head>
-<body><header><strong>Веб-программирование · Лабораторные работы</strong><small>Голинский Данила · K3340</small></header><div class="layout"><aside><strong>Оглавление</strong><nav aria-label="Оглавление">{% for section in page.toc %}{% for entry in section.children %}<a href="{{ entry.url }}">{{ entry.title }}</a>{% endfor %}{% endfor %}</nav></aside><main>{{ page.content }}</main></div></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} — {{ config.site_name }}</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #172c39; font: 17px/1.6 system-ui, sans-serif }
+    header { background: #183b49; color: white; padding: 1rem max(5vw, 1rem); display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap }
+    header small { color: #d1e6e8 }
+    header a { color: inherit; text-decoration: none }
+    .layout { max-width: 83rem; margin: auto; display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 3rem; padding: 2rem }
+    aside { align-self: start; position: sticky; top: 1rem; max-height: 92vh; overflow: auto; font-size: 16px }
+    aside nav { display: grid; gap: .35rem; margin: .55rem 0 1.4rem }
+    a { color: #14616d; text-underline-offset: .15em }
+    aside a { text-decoration: none }
+    aside a:hover, [aria-current] { text-decoration: underline }
+    [aria-current] { font-weight: 700 }
+    main { min-width: 0; overflow-wrap: anywhere }
+    img { display: block; max-width: 100%; height: auto; border: 1px solid #d5dfe2; border-radius: 5px }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; padding: 1rem; background: #edf3f4 }
+    table { display: block; overflow: auto; border-collapse: collapse }
+    td,th { border: 1px solid #cad7db; padding: .5rem; min-width: 7rem }
+    h1,h2,h3 { line-height: 1.25; scroll-margin-top: 1rem }
+    h2 { margin-top: 2.5rem }
+    main p:has(> a > img) { margin-bottom: .35rem }
+    main p:has(> a > img) + p:has(> em:first-child) { margin-top: 0; font-size: .9em; color: #48606a }
+    @media (max-width: 850px) {
+      .layout { display: block; padding: 1rem }
+      aside { position: static; max-height: none; border-bottom: 1px solid #cad7db }
+      aside nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-bottom: 1rem }
+      .toc { display: none }
+      h1 { font-size: 1.7rem }
+      h2 { font-size: 1.35rem }
+      body { font-size: 16px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong><a href="{{ nav.homepage.url | url }}">Веб-программирование · Лабораторные работы</a></strong>
+    <small>Голинский Данила · K3340</small>
+  </header>
+  <div class="layout">
+    <aside>
+      <strong>Отчёты</strong>
+      <nav aria-label="Отчёты">
+        {% for item in nav %}
+        <a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+      <div class="toc">
+        <strong>Оглавление</strong>
+        <nav aria-label="Оглавление">
+          {% for section in page.toc %}{% for entry in section.children %}
+          <a href="{{ entry.url }}">{{ entry.title }}</a>
+          {% endfor %}{% endfor %}
+        </nav>
+      </div>
+    </aside>
+    <main>{{ page.content }}</main>
+  </div>
+</body>
+</html>

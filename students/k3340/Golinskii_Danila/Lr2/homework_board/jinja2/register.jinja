@@ -1,0 +1,16 @@
+{% extends "base.jinja" %}
+{% from "ui.jinja" import field, form_errors, icon %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<form class="panel stack editor" method="post">
+  {{ csrf_input }}
+  <h1>Регистрация ученика</h1>
+  {{ form_errors(form) }}
+  <div class="pair">{{ field(form.first_name) }}{{ field(form.last_name) }}</div>
+  <div class="pair">{{ field(form.username,'Логин') }}{{ field(form.school_class) }}</div>
+  {{ field(form.password1, 'Пароль', 'Минимум 8 символов. Используйте буквы и цифры.') }}
+  {{ field(form.password2, 'Повторите пароль') }}
+  <button class="primary">Создать аккаунт {{ icon('right') }}</button>
+  <p class="muted">Уже есть аккаунт? <a href="{{ url('login') }}">Войти</a></p>
+</form>
+{% endblock %}

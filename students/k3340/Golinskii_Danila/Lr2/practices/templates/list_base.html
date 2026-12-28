@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% block heading %}{% endblock %}{% endblock %}
+{% block content %}
+  <section class="banner">
+    <img src="{% static 'coupe.svg' %}" alt="">
+    <div>
+      <div class="eyebrow"><span></span> Автомобильный реестр</div>
+      <h1>{{ heading }}</h1>
+      <a class="button paper" href="{% url create_url %}"><span aria-hidden="true">+</span> {{ action }}</a>
+    </div>
+  </section>
+  <section class="panel list">
+    <form class="filters" method="get">
+      <label class="search">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M16 16l5 5"/></svg>
+        <input type="search" name="q" value="{{ request.GET.q }}" placeholder="{{ search_hint }}" aria-label="{{ search_hint }}">
+      </label>
+      <select aria-label="Фильтр по связи" name="status">
+        <option value="">{{ filter_all }}</option>
+        <option value="linked" {% if request.GET.status == 'linked' %}selected{% endif %}>{{ linked }}</option>
+        <option value="free" {% if request.GET.status == 'free' %}selected{% endif %}>{{ free }}</option>
+      </select>
+      <button>Найти</button>
+      {% if request.GET.q or request.GET.status %}<a class="reset" href="{{ request.path }}">Сбросить</a>{% endif %}
+    </form>
+    {% block results %}{% endblock %}
+  </section>
+{% endblock %}

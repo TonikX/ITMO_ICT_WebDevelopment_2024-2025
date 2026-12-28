@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+  <div class="narrow auth">
+    <a class="back" href="{% url 'owner_list' %}">← Все владельцы</a>
+    <h1>Вход в реестр</h1>
+    <form class="panel box" method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% for field in form %}
+        <p>{{ field.label_tag }} {{ field }} {{ field.errors }}</p>
+      {% endfor %}
+      <div class="actions">
+        <button>Войти</button>
+        <a href="{% url 'owner_create' %}">Создать карточку</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

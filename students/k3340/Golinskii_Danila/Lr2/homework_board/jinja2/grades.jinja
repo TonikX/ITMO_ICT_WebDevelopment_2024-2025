@@ -1,0 +1,24 @@
+{% extends "base.jinja" %}
+{% from "ui.jinja" import subject_badge, mark, icon, back %}
+{% block title %}Мои оценки{% endblock %}
+{% block content %}
+{{ back() }}
+<div class="section-head"><h1>Мои оценки</h1>
+  <div class="summary">Проверено <b>{{ graded_count }}</b> Средний балл <b>{{ average|string|replace('.',',') if average is not none else '—' }}</b></div>
+</div>
+<div class="panel scroll">
+<table>
+<thead><tr><th>Предмет</th><th>Задание</th><th>Дата сдачи</th><th>Результат</th></tr></thead>
+<tbody>
+{% for s in submissions %}
+  <tr>
+    <td><div class="row">{{ subject_badge(s.assignment.subject.name) }}<b>{{ s.assignment.subject }}</b></div></td>
+    <td><a href="{{ url('detail', args=[s.assignment_id]) }}">{{ s.assignment.title }}</a><small>{{ s.assignment.teacher.full_name }}</small></td>
+    <td>{{ s.submitted_at|date }}{% if s.is_late %}<small class="late">Сдано с опозданием</small>{% endif %}</td>
+    <td>{{ mark(s) }}</td>
+  </tr>
+{% else %}<tr><td class="empty" colspan="4">Здесь появятся результаты после отправки первого ответа.</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}
